@@ -1,0 +1,10 @@
+{
+  "description": "Explore Sunday Bakehouse’s Hoboken menu, artisan pastries, specialty drinks, bakery story, hours, and contact details to plan a cozy neighborhood visit.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
