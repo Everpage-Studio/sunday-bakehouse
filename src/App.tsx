@@ -60,12 +60,12 @@ function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   return <header className="relative z-10 border-b border-line bg-cream">
-    <div className={`${width} flex min-h-[82px] items-center justify-between gap-5`}>
+    <div className={`${width} flex min-h-[82px] items-center justify-between gap-2 md:gap-5`}>
       <Brand />
       <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex lg:gap-10">
         {pages.map(({ id, label }) => <a key={id} href={hrefFor(id)} aria-current={id === page ? 'page' : undefined} className={`relative flex min-h-11 items-center text-sm font-semibold transition-colors hover:text-rust ${id === page ? 'text-rust after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:bg-rust' : ''}`}>{label}</a>)}
       </nav>
-      <a className={`${outline} hidden md:inline-flex`} href="#/contact"><Icon name="pin" size={17} /> Plan a visit</a>
+      <a className={`${outline} max-md:ml-auto max-md:size-11 max-md:p-0`} href="#/contact" aria-label="Plan a visit"><Icon name="pin" size={17} /><span className="hidden md:inline">Plan a visit</span></a>
       <button ref={toggle} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full border border-line text-rust md:hidden"><Icon name={open ? 'close' : 'menu'} /></button>
     </div>
     <nav id="mobile-nav" hidden={!open} aria-label="Mobile navigation" onKeyDown={(event) => { if (event.key === 'Escape') { setOpen(false); toggle.current?.focus() } }} className="border-t border-line px-6 py-3 md:hidden">
@@ -99,7 +99,7 @@ function Home() {
       <div className={`${width} grid items-center gap-10 pt-12 pb-15 sm:pt-15 sm:pb-[76px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[56px] lg:pt-[59px]`}>
         <div className="relative z-1 lg:pb-1">
           <p className={`${eyebrow} flex items-center gap-2`}><Icon name="pin" size={17} /> Hoboken, New Jersey</p>
-          <h1 className="mt-5 font-display text-[clamp(3.3rem,6.05vw,6rem)] leading-[0.99] tracking-[-0.057em]">Easy like<br className="hidden lg:block" /><em className="font-normal text-rust">Sunday</em> morning.</h1>
+          <h1 className="mt-5 font-display text-[clamp(3.3rem,6.05vw,6rem)] leading-[0.99] tracking-[-0.057em]">Easy like <br className="hidden lg:block" /><em className="font-normal text-rust">Sunday</em> morning.</h1>
           <p className="mt-6 max-w-[425px] text-base leading-[1.75] text-muted sm:text-lg">Welcome to Sunday Bakehouse, your neighborhood spot for fresh pastries, good coffee, and slow mornings in Hoboken.</p>
           <a className={`${button} mt-7`} href="#/menu">Explore the menu <Icon name="arrow" size={18} /></a>
         </div>
