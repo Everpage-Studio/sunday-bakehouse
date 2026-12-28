@@ -76,8 +76,8 @@ function Header({ page }: { page: Page }) {
 
 const features = [
   { file: 'pastries', title: 'Small-batch bakes', description: 'Flaky croissants, fragrant buns, and slow-fermented sourdough, baked fresh every morning.', alt: 'A tray of golden, flaky butter croissants', position: 'object-[50%_42%]' },
-  { file: 'coffee', title: 'Coffee worth slowing down for', description: 'Thoughtfully brewed coffee, silky lattes, and a few house favorites worth coming back for.', alt: 'A ceramic cup of coffee with leaf-shaped latte art', position: 'object-[50%_49%]' },
-  { file: 'interior', title: 'A spot to settle in', description: 'A sunny corner for catching up with a friend, getting into a good book, or just watching Hoboken go by.', alt: 'A sunlit bakery interior with a wood counter and pendant lights', position: 'object-[50%_46%]' },
+  { file: 'coffee', title: 'Ethically sourced coffee', description: 'Thoughtfully brewed coffee, silky lattes, and house favorites crafted with care.', alt: 'A ceramic cup of coffee with leaf-shaped latte art', position: 'object-[50%_49%]' },
+  { file: 'interior', title: 'A spot to settle in', description: 'A sunny corner for catching up with a friend, getting into a good book, or just watching the world go by.', alt: 'A sunlit bakery interior with a wood counter and pendant lights', position: 'object-[50%_46%]' },
 ]
 
 function Stamp() {
@@ -99,7 +99,7 @@ function Home() {
       <div className={`${width} grid items-center gap-10 pt-12 pb-15 sm:pt-15 sm:pb-[76px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[56px] lg:pt-[59px]`}>
         <div className="relative z-1 lg:pb-1">
           <p className={`${eyebrow} flex items-center gap-2`}><Icon name="pin" size={17} /> Hoboken, New Jersey</p>
-          <h1 className="mt-5 font-display text-[clamp(3.3rem,6.05vw,6rem)] leading-[0.99] tracking-[-0.057em]">Every day feels<br className="hidden lg:block" /> like <em className="font-normal text-rust">Sunday.</em></h1>
+          <h1 className="mt-5 font-display text-[clamp(3.3rem,6.05vw,6rem)] leading-[0.99] tracking-[-0.057em]">Easy like<br className="hidden lg:block" /><em className="font-normal text-rust">Sunday</em> morning.</h1>
           <p className="mt-6 max-w-[425px] text-base leading-[1.75] text-muted sm:text-lg">Welcome to Sunday Bakehouse, your neighborhood spot for fresh pastries, good coffee, and slow mornings in Hoboken.</p>
           <a className={`${button} mt-7`} href="#/menu">Explore the menu <Icon name="arrow" size={18} /></a>
         </div>
@@ -157,7 +157,7 @@ function PageIntro({ kicker, title, description }: { kicker: string; title: stri
 
 function Menu() {
   return <>
-    <PageIntro kicker="At the bakehouse" title="The Menu" description="Good coffee, fresh bakes, and something buttery to go with your first sip." />
+    <PageIntro kicker="At the bakehouse" title="The Menu" description="Good coffee, crisp refreshers, and fresh bakes." />
     <div className={`${width} grid gap-6 py-10 md:grid-cols-2 lg:gap-8 lg:py-13`}>
       {menu.map(({ title, description, groups }, index) => <section key={title} className={`rounded-[24px] border border-line bg-[#fcf7ee] p-5 sm:p-8 ${index === 0 ? 'md:col-span-2' : ''}`}>
         <h2 className="font-display text-4xl leading-none tracking-[-0.04em]">{title}</h2>
@@ -222,10 +222,10 @@ function Contact() {
         <section className="rounded-[24px] border border-line bg-[#fcf7ee] p-6 sm:p-8">
           <h2 className="font-display text-4xl tracking-[-0.045em]">Visit the bakehouse</h2>
           <address className="mt-4 space-y-2 text-base not-italic text-muted">
-            <div className="flex min-h-11 items-center gap-3"><span className="text-rust"><Icon name="pin" /></span><span>Hoboken, NJ 07030 <span className="block text-sm">Street address coming soon</span></span></div>
+            <div className="flex min-h-11 items-center gap-3"><span className="text-rust"><Icon name="pin" /></span><span>Hoboken, NJ 07030</span></div>
             <div className="flex min-h-11 items-center gap-3"><span className="text-rust"><Icon name="clock" /></span>{hours}</div>
-            <a className="flex min-h-11 w-fit items-center gap-3 hover:text-rust hover:underline" href="tel:+12015550148"><span className="text-rust"><Icon name="phone" /></span>(201) 555-0148 <span className="text-sm">(sample)</span></a>
-            <span className="flex min-h-11 items-center gap-3 break-all"><span className="text-rust"><Icon name="mail" /></span>hello@sundaybakehouse.example</span>
+            <a className="flex min-h-11 w-fit items-center gap-3 hover:text-rust hover:underline" href="tel:+12015550148"><span className="text-rust"><Icon name="phone" /></span>(201) 555-0148</a>
+            <span className="flex min-h-11 items-center gap-3 break-all"><span className="text-rust"><Icon name="mail" /></span>hello@sundaybakehouse.com</span>
           </address>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {[{ name: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/' }, { name: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/' }].map(({ name, label, url }) => <a key={name} className="grid size-11 place-items-center rounded-full border border-line text-rust transition-colors hover:bg-rust hover:text-white" href={url} aria-label={`${label} platform (bakery profile not yet linked)`}><Icon name={name as IconName} /></a>)}
@@ -253,7 +253,7 @@ function Footer() {
   return <footer className="border-t border-line bg-[#e9e9d9]">
     <div className={`${width} flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-7`}>
       <Brand />
-      <p className="text-sm text-muted">Baked with care in Hoboken, New Jersey.</p>
+      <p className="text-sm text-muted">Website built by <a href="https://everpagestudio.com/" target="_blank" rel="noopener noreferrer">EverpageStudio</a></p>
       <a href="#/contact" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-rust hover:underline"><Icon name="clock" size={17} /> {hours}</a>
     </div>
   </footer>
